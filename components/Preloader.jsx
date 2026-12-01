@@ -14,6 +14,8 @@ export default function Preloader({ text = 'Mohammed Anzil' }) {
     if (done) return undefined;
 
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      window.__preloaderDone = true;
+      window.dispatchEvent(new CustomEvent('preloader-complete'));
       setDone(true);
       return undefined;
     }
@@ -30,9 +32,16 @@ export default function Preloader({ text = 'Mohammed Anzil' }) {
       gsap.set(word, { opacity: 0, y: 18, scale: 0.96 });
       gsap.set(fill, { clipPath: 'inset(100% 0 0 0)' });
 
+      const notifyReady = () => {
+        if (window.__preloaderDone) return;
+        window.__preloaderDone = true;
+        window.dispatchEvent(new CustomEvent('preloader-complete'));
+      };
+
       const tl = gsap.timeline({
         onComplete: () => {
           document.body.style.overflow = prevOverflow;
+          notifyReady();
           setDone(true);
         }
       });
@@ -64,7 +73,10 @@ export default function Preloader({ text = 'Mohammed Anzil' }) {
           {
             yPercent: -100,
             duration: 0.7,
-            ease: 'power4.inOut'
+            ease: 'power4.inOut',
+            onStart: () => {
+              setTimeout(notifyReady, 220);
+            }
           },
           '-=0.18'
         );
