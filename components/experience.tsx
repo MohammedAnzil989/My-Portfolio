@@ -1,3 +1,7 @@
+import StarBorder from './StarBorder';
+import DecryptedText from './DecryptedText';
+import GlitchText from './GlitchText';
+
 export default function Experience() {
   const experiences = [
     {
@@ -31,30 +35,66 @@ export default function Experience() {
   return (
     <section id="experience" className="pt-14 pb-20 px-4">
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-3 mb-8">
-          <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2ZM10 7V5h4v2" />
-          </svg>
-          <h2 className="text-3xl sm:text-4xl font-bold">Experience</h2>
+        <div className="mb-8">
+          <h2 className="text-3xl sm:text-4xl font-bold">
+            <GlitchText
+              mode="slices"
+              trigger="always"
+              speed={0.8}
+              intensity={0.4}
+              offset={8}
+              shadowColors={['#a855f7', '#22d3ee']}
+              className="inline-block"
+            >
+              Experience
+            </GlitchText>
+          </h2>
         </div>
 
         <div className="space-y-6">
           {experiences.map((exp) => (
-            <div
+            <StarBorder
+              as="div"
               key={exp.id}
-              className="rounded-xl border border-border/40 bg-card/50 p-6 sm:p-8 hover:border-primary/40 transition-colors shadow-sm"
+              color="#a855f7"
+              trailColor="#c084fc"
+              duration={8}
+              glow={0.4}
+              radius={14}
+              sparkle={false}
+              hover="lap"
+              clickPulse={true}
+              backgroundColor="#0c0a14"
+              borderColor="rgba(255, 255, 255, 0.08)"
+              className="rounded-xl p-6 sm:p-8 shadow-md w-full block transition-colors"
             >
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-2xl font-bold text-foreground">{exp.role}</h3>
+                    <h3 className="text-2xl font-bold text-foreground">
+                      <DecryptedText
+                        text={exp.role}
+                        animateOn="hover"
+                        speed={35}
+                        maxIterations={8}
+                        scrambleColor="#c084fc"
+                      />
+                    </h3>
                     {exp.current && (
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
                         Current
                       </span>
                     )}
                   </div>
-                  <p className="text-primary font-semibold mt-1">{exp.company}</p>
+                  <p className="text-primary font-semibold mt-1">
+                    <DecryptedText
+                      text={exp.company}
+                      animateOn="hover"
+                      speed={25}
+                      maxIterations={6}
+                      scrambleColor="#a855f7"
+                    />
+                  </p>
                 </div>
                 <p className="text-foreground/60 font-medium shrink-0">{exp.period}</p>
               </div>
@@ -67,12 +107,18 @@ export default function Experience() {
                   >
                     <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary transition-all duration-300 group-hover:scale-125 group-hover:shadow-[0_0_14px_var(--primary)]" />
                     <span className="transition-colors duration-300 group-hover:text-primary">
-                      {highlight}
+                      <DecryptedText
+                        text={highlight}
+                        animateOn="hover"
+                        speed={18}
+                        maxIterations={6}
+                        scrambleColor="#22d3ee"
+                      />
                     </span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </StarBorder>
           ))}
         </div>
       </div>

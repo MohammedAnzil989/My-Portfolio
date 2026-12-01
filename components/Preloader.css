@@ -1,0 +1,47 @@
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #09090d;
+  padding: 1.5rem;
+  overflow: hidden;
+  user-select: none;
+}
+
+.preloader-wordmark {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-bricolage), 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(2.15rem, 8.2vw, 6.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.preloader-text-base {
+  display: block;
+  color: #25252d;
+}
+
+.preloader-text-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(180deg, #a855f7 0%, #6d28d9 45%, #4338ca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+@media (max-width: 639px) {
+  .preloader-wordmark {
+    font-size: clamp(1.6rem, 7.5vw, 2.5rem);
+  }
+}

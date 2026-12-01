@@ -3,6 +3,9 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Lock, Maximize2, Maximize, X } from 'lucide-react';
+import StarBorder from './StarBorder';
+import DecryptedText from './DecryptedText';
+import GlitchText from './GlitchText';
 
 interface Project {
   id: number;
@@ -84,20 +87,38 @@ export default function Projects() {
   return (
     <section id="projects" className="pt-10 pb-20 px-4 bg-card/50">
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center mb-8">
-          <div className="flex items-center gap-3">
-            <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-            </svg>
-            <h2 className="text-3xl sm:text-4xl font-bold">Projects</h2>
-          </div>
+        <div className="mb-8">
+          <h2 className="text-3xl sm:text-4xl font-bold">
+            <GlitchText
+              mode="slices"
+              trigger="always"
+              speed={0.8}
+              intensity={0.4}
+              offset={8}
+              shadowColors={['#a855f7', '#22d3ee']}
+              className="inline-block"
+            >
+              Projects
+            </GlitchText>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <div
+            <StarBorder
+              as="div"
               key={project.id}
-              className="group rounded-xl border border-border/40 bg-background overflow-hidden hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/10 flex flex-col"
+              color="#a855f7"
+              trailColor="#c084fc"
+              duration={7}
+              glow={0.5}
+              radius={14}
+              sparkle={false}
+              hover="lap"
+              clickPulse={true}
+              backgroundColor="#0c0a14"
+              borderColor="rgba(255, 255, 255, 0.08)"
+              className="group rounded-xl overflow-hidden flex flex-col w-full h-full shadow-lg transition-all"
             >
               {/* Project Video / Image - Optimized Ambient Frame */}
               {project.video ? (
@@ -165,7 +186,13 @@ export default function Projects() {
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2 min-h-[3.5rem]">
                     <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                      {project.title}
+                      <DecryptedText
+                        text={project.title}
+                        animateOn="hover"
+                        speed={30}
+                        maxIterations={8}
+                        scrambleColor="#c084fc"
+                      />
                     </h3>
                   </div>
 
@@ -178,7 +205,13 @@ export default function Projects() {
                 </div>
 
                 <p className="text-foreground/70 text-sm leading-relaxed flex-1 min-h-[4rem]">
-                  {project.description}
+                  <DecryptedText
+                    text={project.description}
+                    animateOn="hover"
+                    speed={20}
+                    maxIterations={6}
+                    scrambleColor="#38bdf8"
+                  />
                 </p>
 
                 {/* Tech Stack */}
@@ -215,7 +248,7 @@ export default function Projects() {
                   </div>
                 )}
               </div>
-            </div>
+            </StarBorder>
           ))}
         </div>
       </div>

@@ -1,0 +1,100 @@
+.glitch {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.glitch__text {
+  display: block;
+  opacity: var(--glitch-alpha, 1);
+  transform: skewX(var(--glitch-skew, 0deg));
+  transform-origin: 0 50%;
+  color: inherit;
+}
+
+.glitch__slice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: calc(var(--glitch-alpha, 1) * 0.9);
+  transform-origin: 0 50%;
+}
+
+.glitch__slice--a {
+  color: var(--glitch-color-a, #c084fc);
+  text-shadow: var(--glitch-a-shadow, 2px 0 #a855f7);
+  clip-path: inset(var(--glitch-a-top, 0%) 0 var(--glitch-a-bottom, 100%) 0);
+  transform: translate3d(var(--glitch-a-x, 0px), var(--glitch-a-y, 0px), 0) skewX(var(--glitch-skew, 0deg));
+}
+
+.glitch__slice--b {
+  color: var(--glitch-color-b, #22d3ee);
+  text-shadow: var(--glitch-b-shadow, -2px 0 #22d3ee);
+  clip-path: inset(var(--glitch-b-top, 0%) 0 var(--glitch-b-bottom, 100%) 0);
+  transform: translate3d(var(--glitch-b-x, 0px), var(--glitch-b-y, 0px), 0) skewX(var(--glitch-skew, 0deg));
+}
+
+.glitch--rgb .glitch__text {
+  position: relative;
+  z-index: 1;
+}
+
+.glitch--rgb .glitch__slice {
+  clip-path: none;
+  text-shadow: none;
+  opacity: calc(var(--glitch-alpha, 1) * var(--glitch-split, 0.7));
+}
+
+.glitch--rgb .glitch__slice--a {
+  color: var(--glitch-color-a, #c084fc);
+}
+
+.glitch--rgb .glitch__slice--b {
+  color: var(--glitch-color-b, #22d3ee);
+}
+
+.glitch--noise .glitch__slice {
+  display: none;
+}
+
+.glitch__char {
+  position: relative;
+}
+
+.glitch__char[data-glyph] {
+  visibility: hidden;
+}
+
+.glitch__char::after {
+  content: attr(data-glyph);
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  visibility: visible;
+  text-align: center;
+  color: var(--glitch-glyph, currentColor);
+}
+
+.glitch__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
